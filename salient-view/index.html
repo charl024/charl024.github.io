@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salient View</title>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="../">&larr; Home</a>
+    <h1>Salient View</h1>
+
+    <h2>What is a salient view?</h2>
+    <p>When you pick up an unfamiliar object, you turn it in your hands until you can tell what it is. Some angles say almost nothing: a can seen from directly above is just a circle. Meanwhile, others make it obvious at a glance. The <strong>salient view</strong> of an object is that most informative angle, the viewpoint that shows the most about its shape, identity, and relevant information.</p>
+
+    <div class="figure-row">
+      <figure>
+        <div class="placeholder">Example view 1, coming soon<img src="assets/badlevelview.png" alt="Soda can seen from directly above" onerror="this.remove()"></div>
+        <figcaption>From above, it's just a circle.</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder">Example view 2, coming soon<img src="assets/midlevelview.png" alt="Soda can seen from the side" onerror="this.remove()"></div>
+        <figcaption>From the side, we can see that it's a cylinder.</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder">Example view 3, coming soon<img src="assets/goodlevelview.png" alt="Soda can seen from slightly above" onerror="this.remove()"></div>
+        <figcaption>Here, we can pick out the top of the can and its side.</figcaption>
+      </figure>
+    </div>
+
+    <p>Choosing these views by hand is easy for one object and impractical for multiple. Automatically finding the salient view is useful wherever there are many 3D objects to present: digital museum collections, model libraries and their thumbnails, 3D scanning, and virtual reality, where a viewer shouldn't have to hunt for a good angle.</p>
+
+    <h2>How is it computed?</h2>
+    <p>At a high level, the computer does what a person does when turning an object over, but systematically:</p>
+    <ol>
+      <li><strong>Surround the object with cameras.</strong> Many candidate viewpoints are spread evenly over a sphere around the object.</li>
+      <li><strong>Look from every angle.</strong> From each viewpoint, the object is examined to see which parts of it are visible.</li>
+      <li><strong>Score each view.</strong> A view scores well when it shows a lot of the object, with extra credit for the visually interesting parts, such as regions with fine surface detail.</li>
+      <li><strong>Pick the winner.</strong> The highest-scoring viewpoint is the salient view.</li>
+    </ol>
+    <p>The whole process is fast enough to run interactively, so the best view can be found as soon as an object is loaded.</p>
+
+    <h2>Salient View in VR</h2>
+    <p>In virtual reality, a 3D object can be seen from any direction, so the view it starts in matters. In this VR demo, an object is loaded and automatically turned to face the viewer from its salient view, so the most informative side is the one they see first.</p>
+
+    <div class="figure-row">
+      <figure>
+        <div class="placeholder">VR demo 1, coming soon<img src="assets/SalView-9-30.gif" alt="Salient View demo with a toy school bus" onerror="this.remove()"></div>
+        <figcaption>Candidate viewpoints surround a toy school bus, which then turns to its "best" view.</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder">VR demo 2, coming soon<img src="assets/SalView-10-21.gif" alt="Salient View demo with a lion figure" onerror="this.remove()"></div>
+        <figcaption>Sliders change the number of viewpoints and how much surface detail counts.</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder">VR demo 3, coming soon<video src="assets/SalView-11-12.mp4" autoplay loop muted playsinline aria-label="Salient View demo with a shark"></video></div>
+        <figcaption>Finding the salient view of a shark plushie.</figcaption>
+      </figure>
+    </div>
+
+    <p>Here, you can see that the calculated salient view is not always the best view for our human eyes. In the school bus example, the calculated view is the underside of the object, when in our eyes the best view would be from a higher angle looking down on the object's front face.</p>
+    <p>The second and third examples showcase how accounting for mesh details could contribute to finding a qualiativly better view. Fine details on a mesh play (the stuff that "sticks out") play a big role in how we as humans find a good view of an object.</p>
+  </main>
+</body>
+</html>

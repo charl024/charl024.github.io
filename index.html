@@ -1,54 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Welcome</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #fafafa;
-      text-align: center;
-      padding-top: 10%;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      color: #333;
-    }
-
-    .button-container {
-      margin-top: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin: 10px;
-      padding: 12px 24px;
-      font-size: 1rem;
-      border: 2px solid #333;
-      border-radius: 5px;
-      background: white;
-      text-decoration: none;
-      color: #333;
-      transition: 0.25s;
-    }
-
-    .btn:hover {
-      background: #333;
-      color: white;
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
 </head>
-
 <body>
-  <h1>Welcome to my page!</h1>
-  <p>Select a section below:</p>
+  <main>
+    <h1 class="center">Welcome to my page!</h1>
 
-  <div class="button-container">
-    <a class="btn" href="src/showcase_main.html">Projects</a>
-    <a class="btn" href="https://github.com/charl024" target="_blank">GitHub Profile</a>
-    <a class="btn" href="other/wheel/index.html" target="_blank">Other</a>
-  </div>
+    <h2>Current Work</h2>
+    <div class="card-grid">
+      <a class="card" href="salient-view/">
+        <div class="placeholder">Preview coming soon<img src="salient-view/assets/SalView-10-21.gif" alt="Salient View demo in VR" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Salient View</h3>
+          <p>Automatically finding the most informative viewpoint of a 3D object, and using it in VR.</p>
+        </div>
+      </a>
+    </div>
+
+    <h2>Previous Work</h2>
+    <div class="card-grid">
+      <a class="card" href="src/showcase_main.html">
+        <div class="placeholder">CS412<img src="src/webgl_cg/CS412/cg_project/space-taxi-example.png" alt="Space taxi final project" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>UNM CS412 Fall 2025</h3>
+          <p>Computer graphics coursework in WebGL, from 2D basics to ray tracing, plus a final project.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="button-row">
+      <a class="btn" href="https://github.com/charl024" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn" href="other/">Other</a>
+    </div>
+  </main>
 </body>
 </html>
